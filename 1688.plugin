@@ -1,8 +1,10 @@
 #!name = 阿里巴巴去广告（自用增强版）
 #!desc = 移除开屏广告、弹窗广告、首页与搜索P4P推广广告、埋点上报以及消息/采购车/商详看了又看/订单/我的页底部推荐瀑布流；完整适配 1688 12.32.2 新版首页协议（renderbystructure / homepage_tabbar_v1 / tabList / 449249270964800 热词 / 超级品牌日 / 大促横幅 / 新人专享&0元拿样 / 严选闭眼采），顶栏默认仅保留「首页」
-#!author = ReiAKiraAn
-#!tag = 去广告
+#!author = ReiAKIraAn[https://github.com/ReiAKIraAn/Loon-and-Egern-plugin]
 #!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/19/68/a0/1968a03a-9968-6dc9-28e0-b647a836e81b/AppIcon-0-0-1x_U007emarketing-0-6-0-sRGB-85-220.png/512x512bb.jpg
+#!tag = 去广告
+#!system = iOS
+#!date = 2026-12-26
 #!loon_version = 3.5.4(1028)
 
 [Argument]
@@ -67,7 +69,7 @@ DOMAIN, adashxgc.ut.taobao.com, REJECT
 ^https?:\/\/acs\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.cbu\.(?:global\.ads\.skan\.query|user\.movingline\.gateway)\/ reject-dict
 
 [Script]
-http-response ^https?:\/\/acs\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.(?:taobao\.upp\.service\.gateway\/2\.0|alibaba\.cbu\.(?:rehoboam\.(?:getprotocol|taskinstance\.makedecision)|app\.(?:homepage\.(?:protocol|startup)|protocol\.renderbystructure|page\.protocol\.ssrgateway\/(?:1|2)\.0|workbench\.tpp))|alibaba\.(?:cybert\.getlayoutprotocols|wcs\.getpurecomponentdata)|1688\.(?:wirelesscenter\.recommend\.getpokerirecomcard|buyerservice\.promotion\.qomolangma\.card\.build|industry\.app\.homepage\.v5\.topcontrol)|relationrecommend\.wirelessrecommend\.recommend\/(?:1|2)\.0)\/ script-path=https://raw.githubusercontent.com/ReiAKIraAn/Loon-Egern-/refs/heads/main/1688.js, requires-body=true, timeout=15, argument={home_hide_zgc,home_hide_gyp,home_hide_live,home_hide_cate_tabs,home_hide_dc_banner,home_hide_aplus_card,home_hide_newuser_card,home_hide_doorway,home_hide_yanxuan_card,home_hide_maybe_like,search_hide_hotword,search_hide_discovery,search_hide_hotrank,mine_hide_newuser_card,zgc_hide_modules,gyp_hide_modules,tab_hide_maozi,tab_hide_shoushi,tab_hide_gongzai,tab_hide_chufang,tab_hide_jujia,tab_hide_jiajufu,tab_hide_gaodian,tab_hide_shipin,tab_hide_zhuomian,tab_hide_qingjie,tab_hide_zhipin,tab_hide_nvxie,tab_hide_fashi,tab_hide_shouna,tab_hide_baodai,tab_hide_other}, tag=1688净化增强
+http-response ^https?:\/\/acs\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.(?:taobao\.upp\.service\.gateway\/2\.0|alibaba\.cbu\.(?:rehoboam\.(?:getprotocol|taskinstance\.makedecision)|app\.(?:homepage\.(?:protocol|startup)|protocol\.renderbystructure|page\.protocol\.ssrgateway\/(?:1|2)\.0|workbench\.tpp))|alibaba\.(?:cybert\.getlayoutprotocols|wcs\.getpurecomponentdata)|1688\.(?:wirelesscenter\.recommend\.getpokerirecomcard|buyerservice\.promotion\.qomolangma\.card\.build|industry\.app\.homepage\.v5\.topcontrol)|relationrecommend\.wirelessrecommend\.recommend\/(?:1|2)\.0)\/ script-path=https://raw.githubusercontent.com/ReiAKIraAn/Loon-and-Egern-plugin/refs/heads/main/1688.js, requires-body=true, timeout=15, argument={home_hide_zgc,home_hide_gyp,home_hide_live,home_hide_cate_tabs,home_hide_dc_banner,home_hide_aplus_card,home_hide_newuser_card,home_hide_doorway,home_hide_yanxuan_card,home_hide_maybe_like,search_hide_hotword,search_hide_discovery,search_hide_hotrank,mine_hide_newuser_card,zgc_hide_modules,gyp_hide_modules,tab_hide_maozi,tab_hide_shoushi,tab_hide_gongzai,tab_hide_chufang,tab_hide_jujia,tab_hide_jiajufu,tab_hide_gaodian,tab_hide_shipin,tab_hide_zhuomian,tab_hide_qingjie,tab_hide_zhipin,tab_hide_nvxie,tab_hide_fashi,tab_hide_shouna,tab_hide_baodai,tab_hide_other}, tag=1688净化增强
 
 [MitM]
 hostname = *.gds.alibabadns.com, acs.m.taobao.com, amdc.m.taobao.com
