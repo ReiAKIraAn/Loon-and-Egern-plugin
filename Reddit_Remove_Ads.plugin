@@ -1,9 +1,9 @@
 #!name = Reddit 去广告
 #!desc = 移除 Reddit 首页/社区信息流推广及评论区广告（适配 cf.gql-fed.reddit.com）
-#!author = ReiAKIraAn[https://github.com/ReiAKIraAn/Loon-Egern-]
+#!author = ReiAKIraAn[https://github.com/ReiAKIraAn/Loon-and-Egern-plugin]
 #!icon = https://www.redditstatic.com/desktop2x/img/favicon/android-icon-192x192.png
 #!tag = 去广告
-#!system = ios
+#!system = iOS
 #!date = 2026-11-14
 
 [Rewrite]
