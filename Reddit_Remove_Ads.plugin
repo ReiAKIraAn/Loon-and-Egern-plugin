@@ -4,11 +4,11 @@
 #!icon = https://www.redditstatic.com/desktop2x/img/favicon/android-icon-192x192.png
 #!tag = 去广告
 #!system = iOS
-#!date = 2026-11-14
+#!date = 2026-12-26
 
 [Rewrite]
 # 1. 移除 Accept 中的 multipart/mixed，强制返回标准单包 JSON 供 jq 完整解析
-^https?:\/\/([a-z0-9-]+\.)?gql(-fed)?\.reddit\.com\/(?!v2p) header-replace Accept application/graphql-response+json, application/json
+request if ${url} ~= /^https?:\/\/([a-z0-9-]+\.)?gql(-fed)?\.reddit\.com\/(?!v2p)/i then request.header.set("Accept", "application/graphql-response+json, application/json")
 
 # 2. 全量递归遍历 JSON，移除所有信息流及评论区广告节点
 response if ${url} ~= /^https?:\/\/([a-z0-9-]+\.)?gql(-fed)?\.reddit\.com\/(?!v2p)/i then response.json.jq("def obj_is_ad: (type == \"object\") and (.__typename == \"AdPost\" or .__typename == \"PromotedPost\" or .__typename == \"AdComment\" or .__typename == \"AdCell\" or .__typename == \"FeedAd\" or .__typename == \"DisplayAd\" or .__typename == \"AdElement\" or .isCreatedFromAdsUi == true or .isCommercialCommunication == true or (.promotedCommunityPost // null) != null or (.adPayload // null) != null or (.callToAction // null) != null or (.adSupplementaryTextRichtext // null) != null); def is_ad: obj_is_ad or ((type == \"object\") and ((.node | obj_is_ad) or (.post | obj_is_ad) or (.ad | obj_is_ad) or ((.node | type) == \"object\" and ((.node.post | obj_is_ad) or (.node.ad | obj_is_ad))))); def walk(f): . as $in | if type == \"object\" then reduce keys[] as $k ({}; . + { ($k): ($in[$k] | walk(f)) }) | f elif type == \"array\" then map(walk(f)) | f else f end; walk(if type == \"array\" then map(select(is_ad | not)) elif (type == \"object\") and ((.adEligibility | type) == \"string\") then .adEligibility = \"INELIGIBLE\" else . end)")
