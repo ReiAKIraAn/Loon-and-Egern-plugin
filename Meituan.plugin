@@ -1,0 +1,87 @@
+#!name = 美团去广告（自用净化版）
+#!desc = 精准阻断美团 Shark/mQUIC（IP 采用 REJECT-DROP 避免重试风暴导致购物车/团购异常）与私有 HTTPDNS 以启用 HTTPS 净化（融合 TG@ZenMoFiShi 规则并适配 12.71.402）；移除底部「小团」标签（可选「视频」）、清空购物车底部推荐（返回空对象避免缓存回退）与顶部横幅、精简「我的」页订单下方所有模块（钱包/工具栏/调研/底部推荐/弹窗）、过滤首页猜你喜欢广告/直播/话题卡片（全部推荐默认保留）、清理搜索热词与 AI 技能、关闭开屏广告与首页浮层弹窗
+#!author = ReiAKIraAn[https://github.com/ReiAKIraAn/Loon-and-Egern-plugin]
+#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/8d/a7/7a/8da77abf-ab16-05f2-9968-4664e0376795/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-sRGB-85-220.png/512x512bb.jpg
+#!tag = 去广告
+#!system = iOS
+#!date = 2026-12-26
+#!loon_version = 3.5.4(1028)
+
+[Argument]
+hide_tab_xiaotuan = switch, true, false, tag=底栏-隐藏「小团」标签, desc=移除底部导航栏「小团」标签及角标优先级配置
+hide_tab_video = switch, false, true, tag=底栏-隐藏「视频」标签, desc=可选移除底部导航栏「视频」标签（默认关闭）
+mine_hide_wallet = switch, true, false, tag=我的-隐藏「我的钱包」, desc=移除「我的」页订单下方的「我的钱包」模块（美团借钱/月付/账单/实名认证）
+mine_hide_service = switch, true, false, tag=我的-隐藏服务与工具栏, desc=移除「我的」页订单下方的工具栏（开发票/小美评审团/公益/入驻等）
+mine_hide_cem = switch, true, false, tag=我的-隐藏调研入口, desc=移除「我的」页订单下方的问卷调研入口（cem_entrance）
+mine_hide_recommend = switch, true, false, tag=我的-隐藏底部推荐, desc=移除「我的」页底部跨业务推荐模块（mine_cross_recommend）
+mine_hide_lycoris = switch, true, false, tag=我的-隐藏底部推荐瀑布流, desc=清空「我的」页底部推荐瀑布流接口（personalcenter_2154）
+mine_hide_popup = switch, true, false, tag=我的-隐藏弹窗, desc=移除「我的」页弹窗模块（popup）
+cart_hide_recommend = switch, true, false, tag=购物车-隐藏底部推荐, desc=清空购物车底部推荐瀑布流（gwc_feed1_2265）
+cart_hide_banner = switch, true, false, tag=购物车-隐藏顶部横幅, desc=清空购物车顶部横幅（shoppingCartEntry.topBannerArea）
+feed_hide_all = switch, false, true, tag=推荐流-隐藏首页全部推荐, desc=尝试清空首页下方整个推荐瀑布流（默认关闭，美团本地缓存可能仍显示旧卡片）
+feed_hide_ads = switch, true, false, tag=推荐流-隐藏广告卡片, desc=过滤首页「猜你喜欢」推荐流中的 CPM 广告卡片（adCard/cpm/CPM_AD）
+feed_hide_live = switch, true, false, tag=推荐流-隐藏直播卡片, desc=过滤首页「猜你喜欢」推荐流中的直播卡片（live/LIVE/LIVE_FEED）
+feed_hide_topic = switch, true, false, tag=推荐流-隐藏话题搜索卡片, desc=过滤首页「猜你喜欢」推荐流中的话题搜索卡片（topic_query）
+search_hide_hotword = switch, true, false, tag=搜索-隐藏默认热词与推荐词, desc=清空搜索框默认词、热词推荐及 AI 搜索气泡
+hide_ai_skills = switch, true, false, tag=小团-清空AI技能推荐, desc=清空小团助手客户端 Horn 配置中的 skills 列表
+hide_splash_ad = switch, true, false, tag=通用-关闭开屏广告与开屏图, desc=禁用冷启动开屏配置（splashAdConfig）并清空开屏图片（startupPicArea）
+hide_index_layer = switch, true, false, tag=首页-隐藏浮层与活动规则, desc=清空首页浮层与活动规则弹窗（layerArea/rulesArea）
+
+[Rule]
+DOMAIN, shark-mt.meituan.com, REJECT
+DOMAIN, shark-default.meituan.com, REJECT
+DOMAIN, shark-dp.meituan.com, REJECT
+DOMAIN, shark-ps.meituan.com, REJECT
+DOMAIN, shark-wm.sankuai.com, REJECT
+DOMAIN, shark.dianping.com, REJECT
+DOMAIN-WILDCARD, mquic-*.meituan.com, REJECT
+DOMAIN, httpdnsmultiapi.meituan.com, REJECT
+DOMAIN, httpdnsmultiapivip.meituan.com, REJECT
+DOMAIN, httpdns.meituan.com, REJECT
+DOMAIN, httpdnsvip.meituan.com, REJECT
+DOMAIN, dnspod.meituan.httpdns.qcloud.com, REJECT
+DOMAIN, dnspod.meituan.httpdns.start.qcloud.com, REJECT
+IP-CIDR, 202.90.108.13/32, REJECT-DROP, no-resolve
+IP-CIDR, 202.90.110.46/32, REJECT-DROP, no-resolve
+IP-CIDR, 202.90.108.69/32, REJECT-DROP, no-resolve
+IP-CIDR, 202.90.110.45/32, REJECT-DROP, no-resolve
+IP-CIDR, 202.90.108.68/32, REJECT-DROP, no-resolve
+IP-CIDR, 202.90.110.48/32, REJECT-DROP, no-resolve
+IP-CIDR, 202.90.108.67/32, REJECT-DROP, no-resolve
+IP-CIDR, 202.90.110.36/32, REJECT-DROP, no-resolve
+IP-CIDR, 202.90.108.54/32, REJECT-DROP, no-resolve
+IP-CIDR, 202.90.108.55/32, REJECT-DROP, no-resolve
+IP-CIDR, 203.76.217.51/32, REJECT-DROP, no-resolve
+IP-CIDR, 203.76.217.53/32, REJECT-DROP, no-resolve
+IP-CIDR, 203.76.217.241/32, REJECT-DROP, no-resolve
+IP-CIDR, 203.76.217.243/32, REJECT-DROP, no-resolve
+IP-CIDR, 103.202.146.30/32, REJECT-DROP, no-resolve
+IP-CIDR, 103.202.146.49/32, REJECT-DROP, no-resolve
+IP-CIDR, 101.50.8.64/32, REJECT-DROP, no-resolve
+IP-CIDR, 103.63.160.64/32, REJECT-DROP, no-resolve
+IP-CIDR, 103.63.160.69/32, REJECT-DROP, no-resolve
+IP-CIDR, 103.37.155.77/32, REJECT-DROP, no-resolve
+IP-CIDR, 103.37.155.60/32, REJECT, no-resolve
+IP-CIDR, 103.37.152.97/32, REJECT, no-resolve
+IP-CIDR, 111.230.0.200/32, REJECT-DROP, no-resolve
+IP-CIDR, 139.9.47.231/32, REJECT-DROP, no-resolve
+IP-CIDR, 121.37.4.167/32, REJECT-DROP, no-resolve
+IP-CIDR, 119.29.126.219/32, REJECT-DROP, no-resolve
+IP-CIDR, 106.55.217.56/32, REJECT-DROP, no-resolve
+IP-CIDR, 103.37.152.224/32, REJECT, no-resolve
+IP-CIDR, 119.29.48.215/32, REJECT-DROP, no-resolve
+IP-CIDR, 42.193.128.160/32, REJECT-DROP, no-resolve
+IP-CIDR6, 2405:1480:3000:303b::303b/128, REJECT-DROP, no-resolve
+IP-CIDR6, 2405:1480:1000:3::1e/128, REJECT-DROP, no-resolve
+IP-CIDR6, 2405:1480:1000:4::15/128, REJECT-DROP, no-resolve
+IP-CIDR6, 2402:4e00:40:40::2:373/128, REJECT-DROP, no-resolve
+
+[Rewrite]
+^https?:\/\/(?:httpdns|httpdnsvip|httpdnsmultiapi|httpdnsmultiapivip)\.meituan\.com\/ reject
+^http:\/\/103\.37\.(?:155\.60|152\.97)\/fetch reject
+
+[Script]
+http-response ^https?:\/\/(?:apimobile\.meituan\.com\/aggroup\/indexTab|gaea\.meituan\.com\/mop\/entry\/indexTabSign|feedguess\.meituan\.com\/lycoris\/scene\/(?:gwc_feed1_2265|personalcenter_2154)|mt-personalcenter\.meituan\.com\/usercenter\/display|apimobile\.meituan\.com\/group\/v1\/deal\/searchpage\/defaultword|assistify\.meituan\.com\/assistant\/getAppClientHornConfig|mop\.meituan\.com\/(?:mop\/entry\/shoppingCartEntry|api\/entryModule\/startupPicture)|contents\.meituan\.com\/capi\/getColdStartConfig|aop\.meituan\.com\/api\/entry\/indexLayer)(?:\?|$)|^https?:\/\/(?:feedguess\.meituan\.com\/group\/v2\/recommend\/|apimobile\.meituan\.com\/group\/v1\/deal\/searchpage\/hotword\/city\/divide\/hotrecommend\/) script-path=https://raw.githubusercontent.com/ReiAKIraAn/Loon-and-Egern-plugin/refs/heads/main/Meituan.js, requires-body=true, timeout=15, argument={hide_tab_xiaotuan,hide_tab_video,mine_hide_wallet,mine_hide_service,mine_hide_cem,mine_hide_recommend,mine_hide_lycoris,mine_hide_popup,cart_hide_recommend,cart_hide_banner,feed_hide_all,feed_hide_ads,feed_hide_live,feed_hide_topic,search_hide_hotword,hide_ai_skills,hide_splash_ad,hide_index_layer}, tag=美团净化
+
+[MitM]
+hostname = apimobile.meituan.com, gaea.meituan.com, mt-personalcenter.meituan.com, feedguess.meituan.com, contents.meituan.com, aop.meituan.com, mop.meituan.com, assistify.meituan.com, httpdns.meituan.com, httpdnsmultiapi.meituan.com
