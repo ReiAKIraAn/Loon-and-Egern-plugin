@@ -10,7 +10,7 @@ Personal **Loon** & **Egern** plugins and scripts for ad-blocking, tracker rejec
 | Name / 名称 | Description / 描述 | Tag | System | Updated | Raw Link / 订阅地址 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **阿里巴巴去广告（自用增强版）** | Remove splash, popup, P4P, banner, hotword, and recommendation feed ads in 1688 (supports 12.32.2 `renderbystructure` / `homepage_tabbar_v1` / `tabList`, keeps only Home tab by default). / 移除 1688 开屏、弹窗、P4P、横幅、热词及推荐瀑布流，完整适配 12.32.2 新版首页协议，顶栏默认仅保留「首页」。 | `去广告` | `iOS` | `2026-12-26` | [1688.plugin](https://raw.githubusercontent.com/ReiAKIraAn/Loon-and-Egern-plugin/refs/heads/main/1688.plugin) |
-| **Reddit 去广告** | Remove promoted posts and ad comments in Reddit feeds & comment threads (`cf.gql-fed.reddit.com`). / 移除 Reddit 首页/社区信息流推广及评论区广告。 | `去广告` | `iOS` | `2026-11-14` | [Reddit_Remove_Ads.plugin](https://raw.githubusercontent.com/ReiAKIraAn/Loon-and-Egern-plugin/refs/heads/main/Reddit_Remove_Ads.plugin) |
+| **Reddit 去广告** | Remove promoted posts and ad comments in Reddit feeds & comment threads (`cf.gql-fed.reddit.com`). / 移除 Reddit 首页/社区信息流推广及评论区广告。 | `去广告` | `iOS` | `2026-12-26` | [Reddit_Remove_Ads.plugin](https://raw.githubusercontent.com/ReiAKIraAn/Loon-and-Egern-plugin/refs/heads/main/Reddit_Remove_Ads.plugin) |
 
 ---
 
